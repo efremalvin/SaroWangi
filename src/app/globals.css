@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-maroon: #7A1221;
+  --color-maroon-deep: #5A0B17;
+  --color-maroon-dark: #420811;
+  --color-maroon-soft: #F7EAEC;
+  --color-cream: #FAF6F0;
+  --color-surface: #FFFDF9;
+  --color-parchment: #F2E9DE;
+  --color-leaf: #2D5A3D;
+  --color-leaf-deep: #1E402A;
+  --color-leaf-soft: #E7F1EA;
+  --color-ink: #231917;
+  --color-ink-muted: #574742;
+  --color-border-warm: #E6DACD;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --sw-maroon: #7a1221;
+  --sw-maroon-deep: #5a0b17;
+  --sw-maroon-dark: #420811;
+  --sw-maroon-soft: #f7eaec;
+  --sw-cream: #faf6f0;
+  --sw-surface: #fffdf9;
+  --sw-parchment: #f2e9de;
+  --sw-leaf: #2d5a3d;
+  --sw-leaf-deep: #1e402a;
+  --sw-leaf-soft: #e7f1ea;
+  --sw-ink: #231917;
+  --sw-ink-muted: #574742;
+  --sw-border: #e6dacd;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--sw-cream);
+  color: var(--sw-ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Subtle warm paper & botanical glow in hero */
+.hero-backdrop {
+  background-color: var(--sw-cream);
+  background-image:
+    radial-gradient(ellipse 68% 58% at 88% 18%, rgb(122 18 33 / 0.08), transparent 65%),
+    radial-gradient(ellipse 52% 48% at 12% 88%, rgb(45 90 61 / 0.07), transparent 60%);
+}
+
+/* Crisp accessible focus ring */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--sw-maroon);
+  outline-offset: 3px;
+}
+
+/* Sticky navbar scroll polish */
+.site-header {
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgb(255 253 249 / 0.94);
+  box-shadow: 0 8px 30px -18px rgb(66 8 17 / 0.22);
+  border-color: rgb(230 218 205 / 0.9);
+}
+
+/* Nav link active indicator */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--sw-maroon);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.is-active {
+  color: var(--sw-maroon);
+}
+
+/* Filter chip styling */
+.filter-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--sw-maroon);
+  color: #fffdf9;
+  border-color: var(--sw-maroon);
+  box-shadow: 0 8px 20px -10px rgb(122 18 33 / 0.55);
+}
+
+.filter-btn[aria-pressed="true"] .filter-count {
+  background-color: rgb(255 253 249 / 0.18);
+  color: #fffdf9;
+}
+
+/* Product card hover elevation & image zoom */
+.product-card {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.product-card:hover {
+  border-color: rgb(122 18 33 / 0.28);
+  box-shadow: 0 22px 42px -24px rgb(66 8 17 / 0.28);
+}
+
+.product-card-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card:hover .product-card-img {
+    transform: scale(1.045);
+  }
+}
+
+/* Catalog card enter transition on filter change */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sw-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .card-enter {
+    animation: sw-card-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* ==========================================================================
+   Scroll-Driven Reveal Animations (Progressive Enhancement + Fallback)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes sw-reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-on-scroll {
+      animation: sw-reveal-up auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-fallback-pending {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-fallback-pending.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Native <dialog> Modals — Scroll Containment & Top-Layer Transitions
+   ========================================================================== */
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Product Detail Modal */
+dialog.sw-modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(48rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  width: 100%;
+  overflow: visible;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sw-modal {
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+dialog.sw-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.sw-modal[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(14px) scale(0.96);
+    }
+  }
+}
+
+dialog.sw-modal::backdrop {
+  background-color: rgb(35 25 23 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.sw-modal[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(35 25 23 / 0.56);
+  backdrop-filter: blur(4px);
+
+  @starting-style {
+    background-color: rgb(35 25 23 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* Mobile Navigation Drawer (<dialog>) */
+dialog.sw-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(21rem, 86vw);
+  max-width: 86vw;
+  overflow-x: hidden;
+  background-color: var(--sw-surface);
+  color: var(--sw-ink);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sw-drawer {
+    transform: translateX(100%);
+  }
+}
+
+dialog.sw-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.sw-drawer[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+}
+
+dialog.sw-drawer::backdrop {
+  background-color: rgb(35 25 23 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.26s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.sw-drawer[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(35 25 23 / 0.62);
+  backdrop-filter: blur(3px);
+
+  @starting-style {
+    background-color: rgb(35 25 23 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.sw-modal,
+  dialog.sw-modal::backdrop,
+  dialog.sw-drawer,
+  dialog.sw-drawer::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Toast notification */
+.sw-toast {
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sw-toast[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.sw-toast[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}

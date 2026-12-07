@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Ilustrasi cangkir teh hangat SariWangi">
+  <defs>
+    <linearGradient id="bgWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF8F1"/>
+      <stop offset="55%" stop-color="#F6EBD9"/>
+      <stop offset="100%" stop-color="#EBDBC5"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="78%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F6DEC0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F6DEC0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7D4BE"/>
+      <stop offset="30%" stop-color="#DCC2A5"/>
+      <stop offset="100%" stop-color="#C8A887"/>
+    </linearGradient>
+    <linearGradient id="linenCloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#EFE4D6"/>
+    </linearGradient>
+    <linearGradient id="teapotBody" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#A52436"/>
+      <stop offset="45%" stop-color="#7A1221"/>
+      <stop offset="100%" stop-color="#4A0913"/>
+    </linearGradient>
+    <linearGradient id="cupExterior" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="58%" stop-color="#F6EEE3"/>
+      <stop offset="100%" stop-color="#E2D3C1"/>
+    </linearGradient>
+    <linearGradient id="cupInside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9DEC9"/>
+      <stop offset="100%" stop-color="#FDF9F2"/>
+    </linearGradient>
+    <radialGradient id="teaLiquid" cx="46%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#D97324"/>
+      <stop offset="42%" stop-color="#A83A14"/>
+      <stop offset="82%" stop-color="#6E180B"/>
+      <stop offset="100%" stop-color="#4C0E06"/>
+    </radialGradient>
+    <linearGradient id="saucerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FBF7F0"/>
+      <stop offset="50%" stop-color="#EFE5D7"/>
+      <stop offset="100%" stop-color="#D9C8B4"/>
+    </linearGradient>
+    <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F8C5E"/>
+      <stop offset="55%" stop-color="#2D5A3D"/>
+      <stop offset="100%" stop-color="#1B3C27"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E744C"/>
+      <stop offset="100%" stop-color="#173522"/>
+    </linearGradient>
+    <linearGradient id="steamGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#FFFDF9" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFDF9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dx="0" dy="14"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.22"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="blurSoft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+
+  <!-- Warm Background & Morning Sunlight -->
+  <rect width="1200" height="900" fill="url(#bgWall)"/>
+  <rect width="1200" height="900" fill="url(#sunGlow)"/>
+
+  <!-- Soft Architectural Window Light Rays -->
+  <g opacity="0.28">
+    <polygon points="780,0 1120,0 760,640 480,640" fill="#FFFDF8"/>
+    <polygon points="1160,0 1200,0 1200,420 900,640 810,640" fill="#FFFDF8"/>
+  </g>
+
+  <!-- Subtle Decorative Arch Frame -->
+  <path d="M120,620 L120,270 C120,140 230,70 380,70 C530,70 640,140 640,270 L640,620" fill="none" stroke="#7A1221" stroke-opacity="0.06" stroke-width="2"/>
+
+  <!-- Wooden Table Surface -->
+  <rect x="0" y="570" width="1200" height="330" fill="url(#tableTop)"/>
+  <line x1="0" y1="570" x2="1200" y2="570" stroke="#F6EBDD" stroke-width="3" opacity="0.75"/>
+  <!-- Subtle wood grain lines -->
+  <g stroke="#B89470" stroke-opacity="0.18" stroke-width="2" fill="none">
+    <path d="M0,635 Q360,625 740,640 T1200,632"/>
+    <path d="M0,715 Q420,730 820,710 T1200,722"/>
+    <path d="M0,810 Q320,795 700,815 T1200,805"/>
+  </g>
+
+  <!-- Warm Cream Linen Runner -->
+  <path d="M110,645 L1090,645 L1170,845 L30,845 Z" fill="url(#linenCloth)" opacity="0.92"/>
+  <path d="M135,662 L1065,662 L1132,828 L68,828 Z" fill="none" stroke="#D5C2AC" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- Background Maroon Ceramic Teapot (soft depth of field) -->
+  <g transform="translate(765, 290)" filter="url(#blurSoft)" opacity="0.92">
+    <ellipse cx="145" cy="312" rx="140" ry="30" fill="#4A2D1E" opacity="0.22"/>
+    <!-- Handle -->
+    <path d="M235,115 C315,110 322,225 232,245" fill="none" stroke="#5E0C18" stroke-width="24" stroke-linecap="round"/>
+    <path d="M238,120 C306,118 312,218 232,238" fill="none" stroke="#9A2031" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+    <!-- Spout -->
+    <path d="M52,192 C-5,175 -16,120 -36,108 C-26,95 -2,92 10,115 C22,138 42,144 68,148 Z" fill="url(#teapotBody)"/>
+    <!-- Pot Body -->
+    <ellipse cx="142" cy="196" rx="118" ry="108" fill="url(#teapotBody)"/>
+    <!-- Highlight on ceramic -->
+    <ellipse cx="95" cy="150" rx="34" ry="52" transform="rotate(-22 95 150)" fill="#FFFFFF" opacity="0.16"/>
+    <!-- Gold rim & lid -->
+    <ellipse cx="142" cy="96" rx="68" ry="18" fill="#540A15"/>
+    <path d="M78,94 C94,58 190,58 206,94 Z" fill="url(#teapotBody)"/>
+    <ellipse cx="142" cy="96" rx="66" ry="12" fill="none" stroke="#E5C07B" stroke-width="3" opacity="0.8"/>
+    <circle cx="142" cy="54" r="16" fill="#7A1221"/>
+    <circle cx="137" cy="49" r="5" fill="#FFFFFF" opacity="0.28"/>
+  </g>
+
+  <!-- Botanical Tea Leaf Sprig Left -->
+  <g transform="translate(150, 620) rotate(-14)">
+    <path d="M18,95 Q85,52 178,12" fill="none" stroke="#2D5A3D" stroke-width="5" stroke-linecap="round"/>
+    <!-- Leaf 1 -->
+    <path d="M48,76 C22,38 56,-8 118,8 C108,58 76,84 48,76 Z" fill="url(#leafLight)"/>
+    <path d="M52,72 Q82,36 112,13" fill="none" stroke="#8AC298" stroke-width="2" opacity="0.6"/>
+    <!-- Leaf 2 -->
+    <path d="M108,46 C118,4 166,-18 214,8 C186,52 142,64 108,46 Z" fill="url(#leafDark)"/>
+    <path d="M114,44 Q158,20 206,10" fill="none" stroke="#79B488" stroke-width="1.8" opacity="0.55"/>
+    <!-- Leaf 3 -->
+    <path d="M88,68 C126,64 176,84 196,120 C148,128 104,104 88,68 Z" fill="url(#leafLight)"/>
+    <path d="M94,72 Q142,92 188,116" fill="none" stroke="#8AC298" stroke-width="1.8" opacity="0.55"/>
+  </g>
+
+  <!-- Centerpiece Saucer & Warm Teacup -->
+  <g transform="translate(275, 315)" filter="url(#softShadow)">
+    <!-- Soft Ground Shadow -->
+    <ellipse cx="285" cy="402" rx="235" ry="44" fill="#4A2918" opacity="0.22"/>
+
+    <!-- Porcelain Saucer -->
+    <ellipse cx="285" cy="368" rx="228" ry="56" fill="url(#saucerGrad)" stroke="#E3D5C5" stroke-width="2"/>
+    <ellipse cx="285" cy="360" rx="212" ry="46" fill="#FCF9F4"/>
+    <ellipse cx="285" cy="360" rx="142" ry="28" fill="#EFE4D5" opacity="0.8"/>
+    <ellipse cx="285" cy="362" rx="120" ry="22" fill="none" stroke="#C9A25B" stroke-width="1.5" opacity="0.55"/>
+
+    <!-- Cup Handle -->
+    <path d="M432,162 C522,154 532,268 432,292 C414,296 408,274 426,266 C488,248 484,186 430,190 Z" fill="url(#cupExterior)" stroke="#DFCDBE" stroke-width="2"/>
+
+    <!-- Cup Body -->
+    <path d="M116,136 C116,288 182,366 285,366 C388,366 454,288 454,136 Z" fill="url(#cupExterior)" stroke="#E4D6C6" stroke-width="2"/>
+    <!-- Subtle maroon heritage ring near cup rim -->
+    <path d="M120,162 Q285,204 450,162" fill="none" stroke="#7A1221" stroke-width="4.5" opacity="0.85"/>
+    <path d="M122,172 Q285,213 448,172" fill="none" stroke="#C9A25B" stroke-width="1.8" opacity="0.75"/>
+    <!-- Soft specular highlight -->
+    <path d="M156,192 C164,268 192,318 228,338" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- Cup Rim & Interior -->
+    <ellipse cx="285" cy="136" rx="169" ry="48" fill="url(#cupInside)" stroke="#E7DBCD" stroke-width="3"/>
+    <ellipse cx="285" cy="144" rx="154" ry="40" fill="url(#teaLiquid)"/>
+
+    <!-- Glowing Amber Tea Surface Shimmer -->
+    <ellipse cx="242" cy="138" rx="68" ry="14" fill="#F2A44E" opacity="0.32"/>
+    <path d="M182,150 Q285,178 390,148" fill="none" stroke="#F8C97E" stroke-width="3" opacity="0.45"/>
+    <ellipse cx="332" cy="132" rx="34" ry="7" fill="#FFF2D6" opacity="0.38"/>
+
+    <!-- Classic Tea Bag String & SariWangi Maroon Tag -->
+    <path d="M214,158 C184,150 156,158 148,194 L145,252" fill="none" stroke="#F4ECE1" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(120, 248) rotate(-5)">
+      <rect x="0" y="0" width="52" height="62" rx="6" fill="#7A1221" stroke="#E5C07B" stroke-width="2"/>
+      <path d="M26,18 C20,24 20,34 26,42 C32,34 32,24 26,18 Z" fill="#E5C07B"/>
+      <line x1="12" y1="50" x2="40" y2="50" stroke="#FBF5EC" stroke-width="2" opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- Delicate Rising Warm Steam Wisps -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M495,418 C468,358 532,315 504,248 C482,196 528,154 510,104" stroke="url(#steamGrad)" stroke-width="14"/>
+    <path d="M565,425 C598,355 538,302 574,225 C602,166 560,118 584,68" stroke="url(#steamGrad)" stroke-width="18"/>
+    <path d="M635,416 C610,362 666,310 638,246 C618,200 652,162 640,124" stroke="url(#steamGrad)" stroke-width="11"/>
+  </g>
+
+  <!-- Fresh Tea Leaves Foreground Right -->
+  <g transform="translate(748, 678) rotate(12)">
+    <path d="M0,45 C42,-10 112,-14 152,24 C106,68 42,74 0,45 Z" fill="url(#leafLight)"/>
+    <path d="M8,44 Q74,24 142,24" fill="none" stroke="#9AD0A8" stroke-width="2.2" opacity="0.65"/>
+    <path d="M72,56 C108,28 164,36 196,74 C150,96 98,86 72,56 Z" fill="url(#leafDark)"/>
+    <path d="M80,58 Q134,62 186,72" fill="none" stroke="#7FB88E" stroke-width="1.8" opacity="0.55"/>
+  </g>
+</svg>
